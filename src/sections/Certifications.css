@@ -1,0 +1,119 @@
+.certifications-section {
+  position: relative;
+}
+
+.certifications-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.cert-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.8rem;
+  height: 100%;
+}
+
+.cert-header-icon {
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-self: flex-start;
+  padding: 0.6rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--glass-border);
+}
+
+.icon-norm {
+  color: var(--accent-secondary);
+}
+
+.icon-special {
+  color: #fbbf24;
+  filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.6));
+}
+
+.cert-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.cert-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.cert-issuer {
+  font-size: 0.9rem;
+  color: var(--accent-secondary);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.cert-meta-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.cert-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cert-action-row {
+  margin-top: auto;
+  width: 100%;
+}
+
+.cert-verify-btn {
+  width: 100%;
+  padding: 0.6rem 1rem !important;
+  font-size: 0.85rem !important;
+}
+
+/* Special Card / Hackathon Highlight */
+.cert-special {
+  border-color: rgba(251, 191, 36, 0.2);
+  background: radial-gradient(circle at top right, rgba(251, 191, 36, 0.06) 0%, rgba(15, 15, 25, 0.6) 70%);
+}
+
+.cert-special:hover {
+  border-color: rgba(251, 191, 36, 0.4);
+  box-shadow: 0 12px 40px var(--glass-shadow), 0 0 20px rgba(251, 191, 36, 0.1);
+}
+
+.cert-special-ribbon {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: var(--accent-gradient-orange);
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .certifications-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .certifications-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}

@@ -1,0 +1,279 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid transparent;
+  transition: all 0.3s ease;
+  background: transparent;
+}
+
+.navbar.scrolled {
+  height: 70px;
+  background: var(--navbar-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: -0.5px;
+}
+
+.logo-brackets {
+  color: var(--accent-secondary);
+  font-weight: 800;
+  transition: color 0.3s ease;
+}
+
+.logo-name {
+  color: var(--text-primary);
+  margin: 0 2px;
+}
+
+.nav-logo:hover .logo-brackets {
+  color: var(--accent-tertiary);
+}
+
+/* Desktop Links */
+.nav-links-desktop {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+}
+
+.nav-link-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0.5rem 0.2rem;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-link-btn:hover {
+  color: var(--text-primary);
+}
+
+.nav-link-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent-gradient);
+  transition: width 0.3s ease;
+}
+
+.nav-link-btn.active {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.nav-link-btn.active::after {
+  width: 100%;
+}
+
+/* Controls */
+.nav-controls-desktop {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.theme-toggle-btn {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle-btn:hover {
+  border-color: var(--glass-border-hover);
+  background: rgba(255, 255, 255, 0.08);
+  transform: rotate(15deg);
+}
+
+.nav-socials {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.nav-socials a {
+  color: var(--text-secondary);
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.nav-socials a:hover {
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.nav-resume-btn {
+  padding: 0.5rem 1rem !important;
+  font-size: 0.85rem !important;
+}
+
+/* Mobile Controls */
+.nav-mobile-controls {
+  display: none;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.hamburger-btn {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mobile Drawer Overlay */
+.nav-drawer-mobile {
+  position: fixed;
+  top: 80px;
+  left: 0;
+  width: 100%;
+  height: 0;
+  background: var(--navbar-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 0 solid var(--glass-border);
+  z-index: 999;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.navbar.scrolled + .nav-drawer-mobile {
+  top: 70px;
+}
+
+.nav-drawer-mobile.open {
+  height: calc(100vh - 80px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.navbar.scrolled .nav-drawer-mobile.open {
+  height: calc(100vh - 70px);
+}
+
+.nav-links-mobile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  list-style: none;
+  padding: 2rem;
+  gap: 1.5rem;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition-delay: 0.1s;
+}
+
+.nav-drawer-mobile.open .nav-links-mobile {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nav-link-mobile-btn {
+  background: none;
+  border: none;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  transition: color 0.3s ease;
+}
+
+.nav-link-mobile-btn:hover,
+.nav-link-mobile-btn.active {
+  color: var(--accent-primary);
+}
+
+.mobile-resume-li {
+  width: 100%;
+  max-width: 200px;
+  margin-top: 1rem;
+}
+
+.mobile-resume-btn {
+  width: 100%;
+  display: flex;
+}
+
+.mobile-socials-li {
+  margin-top: 2rem;
+}
+
+.mobile-drawer-socials {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.mobile-drawer-socials a {
+  color: var(--text-secondary);
+  transition: color 0.3s ease;
+}
+
+.mobile-drawer-socials a:hover {
+  color: var(--accent-secondary);
+}
+
+/* Responsiveness */
+@media (max-width: 1024px) {
+  .nav-links-desktop,
+  .nav-controls-desktop {
+    display: none;
+  }
+  .nav-mobile-controls {
+    display: flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 0 1rem;
+  }
+}
+

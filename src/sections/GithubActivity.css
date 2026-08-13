@@ -1,0 +1,290 @@
+.github-section {
+  position: relative;
+}
+
+.github-layout-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.pane-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.pane-icon {
+  color: var(--accent-secondary);
+}
+
+/* Repos grid */
+.pinned-repos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.repo-card {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.repo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.6rem;
+}
+
+.repo-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+}
+
+.repo-link-icon {
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+}
+
+.repo-link-icon:hover {
+  color: var(--accent-secondary);
+}
+
+.repo-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-bottom: 1.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.repo-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  font-size: 0.75rem;
+}
+
+.repo-lang {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+}
+
+.lang-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.lang-dot.python { background-color: #3572A5; }
+.lang-dot.javascript { background-color: #f1e05a; }
+.lang-dot.c { background-color: #555555; }
+.lang-dot.cpp { background-color: #f34b7d; }
+
+.repo-stats {
+  display: flex;
+  gap: 0.8rem;
+  color: var(--text-muted);
+}
+
+.repo-stat-item {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* Heatmap Card */
+.github-heatmap-pane {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.heatmap-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 1.2rem;
+}
+
+.profile-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--text-primary);
+}
+
+.profile-badge h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.profile-badge a {
+  font-size: 0.75rem;
+  color: var(--accent-secondary);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.profile-badge a:hover {
+  text-decoration: underline;
+}
+
+.streak-stats {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.streak-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.s-label {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.s-value {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+}
+
+.heatmap-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Heatmap Grid */
+.heatmap-grid-scroll-wrap {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.heatmap-grid-container {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 0.5rem;
+  min-width: 320px;
+}
+
+.day-labels {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+.weeks-grid {
+  display: flex;
+  gap: 4px;
+}
+
+.week-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.heatmap-cell {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  transition: transform 0.15s ease, background-color var(--transition-speed) ease;
+}
+
+.heatmap-cell:hover {
+  transform: scale(1.3);
+  z-index: 2;
+  box-shadow: 0 0 5px rgba(255,255,255,0.2);
+}
+
+/* Grid Colors Dark Mode */
+.heatmap-cell.level-0 { background-color: #161b22; }
+.heatmap-cell.level-1 { background-color: #0e4429; }
+.heatmap-cell.level-2 { background-color: #006d32; }
+.heatmap-cell.level-3 { background-color: #39d353; }
+
+/* Light Mode Overrides for cells */
+.light-mode .heatmap-cell.level-0 { background-color: #ebedf0; }
+.light-mode .heatmap-cell.level-1 { background-color: #9be9a8; }
+.light-mode .heatmap-cell.level-2 { background-color: #40c463; }
+.light-mode .heatmap-cell.level-3 { background-color: #216e39; }
+
+/* Legend Row */
+.heatmap-legend-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+}
+
+.heatmap-tooltip-panel {
+  color: var(--text-secondary);
+  font-style: italic;
+  font-size: 0.8rem;
+}
+
+.legend-levels {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+}
+
+.legend-cell {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .github-layout-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .pinned-repos-grid {
+    grid-template-columns: 1fr;
+  }
+  .github-heatmap-pane {
+    padding: 1.2rem;
+  }
+  .heatmap-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
